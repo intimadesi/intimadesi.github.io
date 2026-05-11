@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você Não Precisa de Ninguém Para Ser Inteiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF8F4;--ink:#1A1714;--taupe:#8B7D6B;--gold:#C9A96E;--gold-light:#E8D5B0;--muted:#A89F94;--warm-white:#F5F1EB;--border:#E2DAD0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative;overflow:hidden;}
+.hero-left::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(201,169,110,0.15);}
+.hero-left::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(201,169,110,0.1);}
+.hero-tag{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(42px,5vw,68px);line-height:1.1;color:var(--cream);margin-bottom:8px;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-subtitle-text{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,2vw,18px);font-style:italic;color:var(--muted);margin-bottom:48px;line-height:1.6;}
+.hero-cta{display:inline-block;background:var(--gold);color:var(--ink);padding:18px 42px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;position:relative;overflow:hidden;width:fit-content;}
+.hero-cta::before{content:'';position:absolute;inset:0;background:var(--ink);transform:translateX(-100%);transition:transform 0.3s ease;}
+.hero-cta:hover::before{transform:translateX(0);}
+.hero-cta span{position:relative;z-index:1;transition:color 0.3s ease;}
+.hero-cta:hover span{color:var(--gold);}
+.hero-price-note{margin-top:20px;font-size:12px;color:var(--muted);letter-spacing:1px;}
+.hero-right{background:var(--warm-white);display:flex;align-items:center;justify-content:center;padding:60px 40px;}
+.book-mockup{width:260px;aspect-ratio:3/4;background:var(--ink);position:relative;box-shadow:20px 20px 60px rgba(0,0,0,0.2),-4px 0 0 rgba(0,0,0,0.3);animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0px) rotate(-1deg);}50%{transform:translateY(-12px) rotate(-1deg);}}
+.book-mockup::before{content:'';position:absolute;top:0;left:-8px;width:8px;height:100%;background:linear-gradient(to right,#0a0908,#2a2522);}
+.book-inner{padding:36px 28px;height:100%;display:flex;flex-direction:column;justify-content:space-between;}
+.book-line{height:1px;background:var(--gold);width:40px;margin-bottom:20px;}
+.book-inner-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--cream);line-height:1.3;}
+.book-inner-title em{color:var(--gold);font-style:italic;}
+.book-inner-sub{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;line-height:1.8;margin-top:16px;}
+.book-inner-bottom{border-top:1px solid rgba(201,169,110,0.3);padding-top:16px;font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+section{padding:100px 0;}
+.container{max-width:960px;margin:0 auto;padding:0 40px;}
+.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.2;color:var(--ink);margin-bottom:20px;}
+.section-title em{font-style:italic;color:var(--taupe);}
+.divider{width:48px;height:1px;background:var(--gold);margin:24px 0;}
+.pain{background:var(--warm-white);}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;}
+.pain-item{padding:32px;border:1px solid var(--border);background:var(--cream);position:relative;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.pain-item:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08);}
+.pain-number{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--gold-light);position:absolute;top:16px;right:20px;line-height:1;}
+.pain-text{font-size:15px;line-height:1.7;color:var(--taupe);}
+.pain-text strong{color:var(--ink);font-weight:500;}
+.quote-strip{background:var(--ink);padding:80px 0;}
+.quote-strip blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,36px);font-weight:300;font-style:italic;color:var(--cream);text-align:center;max-width:700px;margin:0 auto;line-height:1.5;}
+.quote-strip blockquote em{color:var(--gold);}
+.chapters-list{margin-top:60px;display:flex;flex-direction:column;gap:0;}
+.chapter-item{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,0.08);align-items:start;transition:padding-left 0.3s ease;cursor:default;}
+.chapter-item:hover{padding-left:12px;}
+.chapter-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold-light);line-height:1;}
+.chapter-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.3;}
+.chapter-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.forwho{background:var(--warm-white);}
+.forwho-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px;}
+.forwho-card{padding:36px 28px;border-top:2px solid var(--gold);background:var(--cream);}
+.forwho-icon{font-size:28px;margin-bottom:16px;}
+.forwho-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px;}
+.forwho-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.author-block{display:grid;grid-template-columns:200px 1fr;gap:60px;align-items:center;margin-top:60px;}
+.author-avatar{width:200px;height:200px;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;}
+.author-avatar::after{content:'';position:absolute;inset:-8px;border:1px solid var(--gold);opacity:0.4;}
+.author-monogram{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:var(--gold);font-style:italic;}
+.author-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--ink);margin-bottom:4px;}
+.author-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.author-bio{font-size:14px;line-height:1.8;color:var(--taupe);}
+.cta-final{background:var(--ink);text-align:center;padding:120px 0;}
+.cta-final .section-title{color:var(--cream);}
+.cta-final .section-title em{color:var(--gold);}
+.cta-final p{color:var(--muted);font-size:15px;line-height:1.8;max-width:500px;margin:0 auto 40px;}
+.cta-big{display:inline-block;background:var(--gold);color:var(--ink);padding:22px 56px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;margin-bottom:16px;}
+.cta-big:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.cta-guarantee{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:12px;}
+.price-display{margin:32px 0;}
+.price-old{font-size:14px;color:var(--muted);text-decoration:line-through;margin-bottom:4px;}
+.price-new{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--gold);line-height:1;}
+.price-new sup{font-size:24px;vertical-align:super;}
+footer{background:#111;padding:32px 0;text-align:center;}
+footer p{font-size:11px;color:#555;letter-spacing:1px;}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){.hero{grid-template-columns:1fr;}.hero-right{display:none;}.hero-left{padding:60px 32px;min-height:100vh;}.pain-grid{grid-template-columns:1fr;}.forwho-grid{grid-template-columns:1fr;}.author-block{grid-template-columns:1fr;text-align:center;}.author-avatar{margin:0 auto;}.container{padding:0 24px;}section{padding:70px 0;}}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="hero-left">
+<p class="hero-tag">E-book · Psicologia & Autoconhecimento</p>
+<h1 class="hero-title">Você Não<br>Precisa de<br>Ninguém<br><em>Para Ser Inteiro</em></h1>
+<p class="hero-subtitle-text">Um guia de autoestima para<br>relacionamentos mais saudáveis</p>
+<a href="https://pay.hotmart.com/J105776962E?checkoutMode=10&bid=1778477720699" class="hero-cta"><span>Quero meu exemplar</span></a>
+<p class="hero-price-note">📖 E-book digital · Acesso imediato</p>
+</div>
+<div class="hero-right">
+<div class="book-mockup">
+<div class="book-inner">
+<div><div class="book-line"></div><div class="book-inner-title">Você Não<br>Precisa de<br>Ninguém<br><em>Para Ser Inteiro</em></div><div class="book-inner-sub">autoestima · apego · amor próprio<br>relacionamentos saudáveis</div></div>
+<div class="book-inner-bottom">Psicologia & Autoconhecimento</div>
+</div></div></div></section>
+<section class="pain">
+<div class="container">
+<p class="section-label fade-in">Você se reconhece aqui?</p>
+<h2 class="section-title fade-in">Você já sentiu que <em>algo estava errado</em><br>mas não sabia o quê?</h2>
+<div class="divider fade-in"></div>
+<div class="pain-grid">
+<div class="pain-item fade-in"><span class="pain-number">01</span><p class="pain-text"><strong>Você sempre acaba com pessoas parecidas</strong> — e o relacionamento termina sempre da mesma forma.</p></div>
+<div class="pain-item fade-in"><span class="pain-number">02</span><p class="pain-text"><strong>Ficar sozinho parece insuportável.</strong> Você prefere uma companhia ruim ao silêncio.</p></div>
+<div class="pain-item fade-in"><span class="pain-number">03</span><p class="pain-text"><strong>Você se perde dentro dos relacionamentos</strong> — seus desejos somem, tudo gira em torno do outro.</p></div>
+<div class="pain-item fade-in"><span class="pain-number">04</span><p class="pain-text"><strong>Você aceita menos do que merece</strong> porque no fundo não acredita que merece mais.</p></div>
+</div></div></section>
+<div class="quote-strip"><div class="container"><blockquote class="fade-in">"Você não atrai o que quer.<br>Você atrai o que acredita <em>que merece.</em>"</blockquote></div></div>
+<section style="background:var(--ink);">
+<div class="container">
+<p class="section-label fade-in">O que você vai aprender</p>
+<h2 class="section-title fade-in" style="color:var(--cream);">Seis capítulos que <em>mudam a forma</em><br>como você se vê</h2>
+<div class="divider fade-in"></div>
+<div class="chapters-list">
+<div class="chapter-item fade-in"><div class="chapter-num">01</div><div><div class="chapter-title">Por que buscamos nos outros o que falta em nós</div><div class="chapter-desc">Entenda a diferença entre querer e precisar — e por que isso muda tudo nos seus relacionamentos.</div></div></div>
+<div class="chapter-item fade-in"><div class="chapter-num">02</div><div><div class="chapter-title">Os padrões que aprendemos na infância e repetimos no amor</div><div class="chapter-desc">Descubra os três estilos de apego e reconheça o seu — a chave para sair do ciclo que se repete.</div></div></div>
+<div class="chapter-item fade-in"><div class="chapter-num">03</div><div><div class="chapter-title">Como identificar se você está em um relacionamento por amor ou por medo</div><div class="chapter-desc">A pergunta mais corajosa que alguém em um relacionamento pode se fazer — com honestidade.</div></div></div>
+<div class="chapter-item fade-in"><div class="chapter-num">04</div><div><div class="chapter-title">Construindo autoestima na prática</div><div class="chapter-desc">Quatro práticas reais que você pode começar hoje — sem precisar de anos de terapia para dar o primeiro passo.</div></div></div>
+<div class="chapter-item fade-in"><div class="chapter-num">05</div><div><div class="chapter-title">Aprender a estar só sem se sentir sozinho</div><div class="chapter-desc">A diferença entre solidão e solitude — e como desenvolver uma relação segura com o seu próprio silêncio.</div></div></div>
+<div class="chapter-item fade-in"><div class="chapter-num">06</div><div><div class="chapter-title">Como atrair relacionamentos que te somam</div><div class="chapter-desc">O que realmente muda quando você começa a acreditar que merece — e como isso transforma quem você atrai.</div></div></div>
+</div></div></section>
+<section class="forwho"><div class="container">
+<p class="section-label fade-in">Este e-book é para você se...</p>
+<h2 class="section-title fade-in">Você está pronto para <em>parar de se perder</em><br>dentro dos seus relacionamentos</h2>
+<div class="divider fade-in"></div>
+<div class="forwho-grid">
+<div class="forwho-card fade-in"><div class="forwho-icon">💔</div><div class="forwho-title">Saiu de um relacionamento que te machucou</div><p class="forwho-text">E quer entender por que isso aconteceu antes de entrar em um novo.</p></div>
+<div class="forwho-card fade-in"><div class="forwho-icon">🔄</div><div class="forwho-title">Percebe que repete os mesmos padrões</div><p class="forwho-text">Pessoas diferentes, histórias diferentes — mas o mesmo final. E você quer sair desse ciclo.</p></div>
+<div class="forwho-card fade-in"><div class="forwho-icon">🌱</div><div class="forwho-title">Quer se conhecer melhor</div><p class="forwho-text">Não está em crise, mas sente que pode construir uma relação mais saudável consigo mesmo.</p></div>
+</div></div></section>
+<section><div class="container">
+<p class="section-label fade-in">Quem escreveu</p>
+<div class="author-block fade-in">
+<div class="author-avatar"><span class="author-monogram">A</span></div>
+<div><h3 class="author-name">Alma Interior</h3><p class="author-role">Escritora · Psicologia & Relacionamentos</p><p class="author-bio">Escrevo sobre amor, vínculos e autoconhecimento porque acredito que a maioria dos nossos sofrimentos tem raízes que podemos entender — e transformar. Este livro nasceu de anos ouvindo pessoas que sofriam em relacionamentos não por falta de amor, mas por excesso de vazio.</p></div>
+</div></div></section>
+<section class="cta-final" id="comprar"><div class="container">
+<p class="section-label" style="color:var(--gold);">Comece hoje</p>
+<h2 class="section-title fade-in">Você merece o amor<br>que está <em>buscando</em></h2>
+<p class="fade-in">Especialmente o seu próprio. Este e-book é o primeiro passo para construir uma relação mais honesta e saudável com você mesmo.</p>
+<div class="price-display fade-in"><p class="price-old">De R$ 59,90</p><div class="price-new"><sup>R$</sup>29<sup>,90</sup></div></div>
+<a href="https://pay.hotmart.com/J105776962E?checkoutMode=10&bid=1778477720699" class="cta-big fade-in">Quero meu e-book agora</a>
+<span class="cta-guarantee fade-in">📩 Entrega imediata · Formato PDF · Qualquer dispositivo</span>
+</div></section>
+<footer><p>© 2025 Íntima de Si · Todos os direitos reservados</p></footer>
+<script>
+const o=new IntersectionObserver((e)=>{e.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);o.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
